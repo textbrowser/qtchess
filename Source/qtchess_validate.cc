@@ -389,14 +389,6 @@ bool qtchess_validate::is_white(const int piece)
     }
 }
 
-int qtchess_validate::color(const int piece)
-{
-  if(is_black(piece))
-    return BLACK;
-  else
-    return WHITE;
-}
-
 int qtchess_validate::is_valid_move(const int row_from,
 				    const int col_from,
 				    const int row_to,
