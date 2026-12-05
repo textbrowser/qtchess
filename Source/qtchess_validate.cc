@@ -164,13 +164,11 @@ bool qtchess_validate::is_king(const int piece)
 bool qtchess_validate::is_king_checked
 (const int a, const int b, const int x, const int y)
 {
-  if(!chess)
-    return false;
-
   if(a < 0 ||
      a >= NSQUARES ||
      b < 0 ||
      b >= NSQUARES ||
+     chess == nullptr ||
      x < 0 ||
      x >= NSQUARES ||
      y < 0 ||
