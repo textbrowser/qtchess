@@ -12,6 +12,7 @@
 - Include the lengths of the original arrays in
   qtchess_communications::memcmp().
 - Inspect chess object in qtchess_communications::slot_read_gnuchess_output().
+- Inspect coordinates in qtchess_validate::is_valid_move() immediately.
 - Validate GNUChess path. The path must represent an executable.
 - Verify correct indices in qtchess_validate::is_king_checked().
 - Verify that a row's size is properly bounded in qtchess::update_board().

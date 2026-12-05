@@ -407,7 +407,15 @@ int qtchess_validate::is_valid_move(const int row_from,
 {
   auto rc = INVALID;
 
-  if(!chess)
+  if(chess == nullptr ||
+     col_from < 0 ||
+     col_from >= NSQUARES ||
+     col_to < 0 ||
+     col_to >= NSQUARES ||
+     row_from < 0 ||
+     row_from >= NSQUARES ||
+     row_to < 0 ||
+     row_to >= NSQUARES)
     return rc;
 
   /*
