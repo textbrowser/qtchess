@@ -1094,6 +1094,8 @@ QSpinBox *qtchess_setup::get_remote_port_field(void) const
 void qtchess_setup::enable_networking_page(const bool state)
 {
   m_ui.tab->setTabEnabled(1, state);
+  m_ui.tab->setTabToolTip
+    (1, state ? tr("") : tr("A GNUChess process is active."));
 }
 
 void qtchess_setup::reset(void)

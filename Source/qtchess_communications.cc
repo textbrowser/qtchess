@@ -57,8 +57,7 @@ qtchess_communications::qtchess_communications(void):QObject()
 
 qtchess_communications::~qtchess_communications()
 {
-  m_gnuchess.kill();
-  m_gnuchess.waitForFinished();
+  stop_gnuchess();
 }
 
 QByteArray qtchess_communications::digest(const QByteArray &data) const
@@ -276,6 +275,7 @@ void qtchess_communications::initialize(void)
       (preferred_host_address(QAbstractSocket::IPv4Protocol).toString());
 
   m_gnuchess.kill();
+  m_gnuchess.waitForFinished();
   m_gnuchess_data.clear();
   m_listening_socket.close();
   prepare_connection_status();
@@ -728,14 +728,12 @@ void qtchess_communications::start_gnuchess(void)
     }
 
   disconnect_remotely();
+  stop_gnuchess();
   stop_listening();
-  m_gnuchess.kill();
-  m_gnuchess.waitForFinished();
   m_gnuchess.start
     (path, gui ? gui->gnu_chess_options() : QStringList() << "--easy");
   m_gnuchess.waitForStarted();
   m_gnuchess.write("depth 5\n");
-  m_gnuchess_data.clear();
   prepare_connection_status();
 }
 
