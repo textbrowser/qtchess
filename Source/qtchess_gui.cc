@@ -60,6 +60,7 @@ static QStringList sort(const QStringList &list)
 qtchess_gui::qtchess_gui(void):QMainWindow()
 {
   m_ui.setupUi(this);
+  m_ui.action_Quit_GNUChess_Game->setEnabled(false);
   m_ui.action_Undo_GNUChess_Move->setEnabled(false);
   m_ui.side->setVisible(false);
   m_ui.splitter->setStretchFactor(0, 1);
@@ -660,6 +661,7 @@ void qtchess_gui::slot_new_gnuchess_game(void)
 	  m_setup->enable_networking_page(false);
 	  m_setup->reset();
 	  m_ui.action_New_Game->setEnabled(false);
+	  m_ui.action_Quit_GNUChess_Game->setEnabled(true);
 	  chess ? chess->set_my_color(WHITE) : (void) 0;
 	  initialize_board();
 	}
@@ -700,6 +702,7 @@ void qtchess_gui::slot_quit_gnuchess(void)
   initialize_board();
   m_setup->enable_networking_page(true);
   m_ui.action_New_Game->setEnabled(true);
+  m_ui.action_Quit_GNUChess_Game->setEnabled(false);
   m_ui.action_Undo_GNUChess_Move->setEnabled(false);
   QApplication::restoreOverrideCursor();
 }
