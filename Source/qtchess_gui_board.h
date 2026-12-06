@@ -89,11 +89,6 @@ class qtchess_piece: public QLabel
     QLabel::mousePressEvent(event);
   }
 
-  void resizeEvent(QResizeEvent *event)
-  {
-    QLabel::resizeEvent(event);
-  }
-
  signals:
   void double_clicked(qtchess_piece *piece);
   void pressed(qtchess_piece *piece);
