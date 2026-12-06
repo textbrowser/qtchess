@@ -63,5 +63,5 @@ then
     exit 1
 fi
 
-mv QtChess.dmg QtChess-2026.11.21_Universal.dmg
+mv QtChess.dmg QtChess-2026.12.20_Universal.dmg
 make distclean 1>/dev/null 2>/dev/null
