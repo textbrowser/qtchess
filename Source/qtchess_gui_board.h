@@ -124,7 +124,7 @@ class qtchess_gui_board: public QWidget
 
  private:
   QPointer<qtchess_piece> m_labels[NSQUARES][NSQUARES];
-  int m_mouse_pressed;
+  bool m_mouse_pressed;
   qtchess_point m_point_selected;
   void highlight_square(const int i, const int j);
   void initialize(void);

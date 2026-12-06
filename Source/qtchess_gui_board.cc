@@ -62,7 +62,7 @@ qtchess_gui_board::qtchess_gui_board(QWidget *parent):QWidget(parent)
 	  (QSizePolicy::MinimumExpanding, QSizePolicy::MinimumExpanding);
       }
 
-  m_mouse_pressed = 0;
+  m_mouse_pressed = false;
   m_point_selected.m_x = m_point_selected.m_y = -1;
 }
 
@@ -137,7 +137,7 @@ void qtchess_gui_board::initialize(void)
 	   arg(color.name()));
       }
 
-  m_mouse_pressed = 0;
+  m_mouse_pressed = false;
   m_point_selected.m_x = m_point_selected.m_y = -1;
 }
 
@@ -226,7 +226,7 @@ void qtchess_gui_board::paint(void)
 
 void qtchess_gui_board::reset_move(void)
 {
-  m_mouse_pressed = 0;
+  m_mouse_pressed = false;
   m_point_selected.m_x = m_point_selected.m_y = -1;
 }
 
@@ -251,7 +251,7 @@ void qtchess_gui_board::slot_piece_double_clicked(qtchess_piece *piece)
       !qtchess_validate::is_white(chess->m_board[x][y])) ||
      chess->get_turn() != MY_TURN)
     {
-      m_mouse_pressed = 0;
+      m_mouse_pressed = false;
       m_point_selected.m_x = m_point_selected.m_y = -1;
       return;
     }
@@ -327,7 +327,7 @@ void qtchess_gui_board::slot_piece_double_clicked(qtchess_piece *piece)
 	  }
       }
 
-  m_mouse_pressed = 1;
+  m_mouse_pressed = true;
   m_point_selected.m_x = x;
   m_point_selected.m_y = y;
   piece->setStyleSheet
@@ -352,24 +352,24 @@ void qtchess_gui_board::slot_piece_pressed(qtchess_piece *piece)
   auto const x = piece->i();
   auto const y = piece->j();
 
-  if(m_mouse_pressed == 1)
+  if(m_mouse_pressed)
     goto move_label;
 
   if(chess->m_board[x][y] == EMPTY_SQUARE)
     {
-      m_mouse_pressed = 0;
+      m_mouse_pressed = false;
       return;
     }
   else if(m_point_selected.m_x == x &&
 	  m_point_selected.m_y == y)
     {
-      m_mouse_pressed = 0;
+      m_mouse_pressed = false;
       return;
     }
 
 #ifdef QTCHESS_DEBUG
   highlight_square(x, y);
-  m_mouse_pressed = 1;
+  m_mouse_pressed = true;
   m_point_selected.m_x = x;
   m_point_selected.m_y = y;
 #else
@@ -377,7 +377,7 @@ void qtchess_gui_board::slot_piece_pressed(qtchess_piece *piece)
      qtchess_validate::is_black(chess->m_board[x][y]))
     {
       highlight_square(x, y);
-      m_mouse_pressed = 1;
+      m_mouse_pressed = true;
       m_point_selected.m_x = x;
       m_point_selected.m_y = y;
     }
@@ -385,13 +385,13 @@ void qtchess_gui_board::slot_piece_pressed(qtchess_piece *piece)
 	  qtchess_validate::is_white(chess->m_board[x][y]))
     {
       highlight_square(x, y);
-      m_mouse_pressed = 1;
+      m_mouse_pressed = true;
       m_point_selected.m_x = x;
       m_point_selected.m_y = y;
     }
   else
     {
-      m_mouse_pressed = 0;
+      m_mouse_pressed = false;
       m_point_selected.m_x = m_point_selected.m_y = -1;
     }
 #endif
@@ -419,7 +419,7 @@ void qtchess_gui_board::slot_piece_pressed(qtchess_piece *piece)
 					       x,
 					       y))
 	    {
-	      m_mouse_pressed = 0;
+	      m_mouse_pressed = false;
 	      m_point_selected.m_x = m_point_selected.m_y = -1;
 	      return;
 	    }
@@ -457,7 +457,7 @@ void qtchess_gui_board::slot_piece_pressed(qtchess_piece *piece)
       current_move.m_x2 = y;
       current_move.m_y1 = m_point_selected.m_x;
       current_move.m_y2 = x;
-      m_mouse_pressed = 0;
+      m_mouse_pressed = false;
 
       int old_board[NSQUARES][NSQUARES];
 
@@ -658,13 +658,13 @@ void qtchess_gui_board::slot_piece_pressed(qtchess_piece *piece)
 	  */
 
 	  highlight_square(x, y);
-	  m_mouse_pressed = 1;
+	  m_mouse_pressed = true;
 	  m_point_selected.m_x = x;
 	  m_point_selected.m_y = y;
 	}
       else
 	{
-	  m_mouse_pressed = 0;
+	  m_mouse_pressed = false;
 	  m_point_selected.m_x = m_point_selected.m_y = -1;
 	}
     }
