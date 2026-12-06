@@ -41,8 +41,8 @@ class qtchess_piece: public QLabel
  public:
   qtchess_piece(const int i, const int j, QWidget *parent):QLabel(parent)
   {
-    m_i = i;
-    m_j = j;
+    m_i = qBound(0, i, static_cast<int> (NSQUARES));
+    m_j = qBound(0, j, static_cast<int> (NSQUARES));
   };
 
   int i(void) const
