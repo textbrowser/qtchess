@@ -640,7 +640,7 @@ void qtchess_gui::reset_move(void)
 
 void qtchess_gui::slot_new_game(void)
 {
-  if(comm && comm->is_listening() == false && comm->is_ready() == false)
+  if(comm && comm->is_ready() == false)
     {
       m_setup->ui().tab->setCurrentIndex(1);
       slot_setup();
