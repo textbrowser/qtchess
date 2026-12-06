@@ -720,12 +720,12 @@ void qtchess_gui::show_disconnect(void)
   stop_timers(PLAYER_TIMER);
 }
 
-void qtchess_gui::show_error_message(const char *message)
+void qtchess_gui::show_error_message(const QString &message)
 {
-  if(message)
+  if(!message.trimmed().isEmpty())
     QMessageBox::critical(this,
 			  tr("QtChess: Error"),
-			  tr(message),
+			  message.trimmed(),
 			  QMessageBox::Ok,
 			  QMessageBox::Default);
   else

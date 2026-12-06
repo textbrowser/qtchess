@@ -397,7 +397,7 @@ void qtchess_communications::send_move(const struct move_s &current_move)
       QApplication::restoreOverrideCursor();
 
       if(gui)
-	gui->show_error_message("Move could not be delivered.");
+	gui->show_error_message(tr("Move could not be delivered."));
     }
   else
     {

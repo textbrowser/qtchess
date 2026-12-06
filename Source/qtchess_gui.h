@@ -105,7 +105,7 @@ class qtchess_setup: public QDialog
 
   QStringList gnu_chess_options(void) const
   {
-    return m_ui.gnu_chess_options->text().trimmed().split(' ');
+    return m_ui.gnu_chess_options->text().simplified().trimmed().split(' ');
   }
 
   Ui_qtchess_setup ui(void) const
@@ -190,7 +190,7 @@ class qtchess_gui: public QMainWindow
   void reset_move(void);
   void set_status_text(const QString &str);
   void show_disconnect(void);
-  void show_error_message(const char *message);
+  void show_error_message(const QString &message);
   void show_game_over(const int turn);
   void start_timers(const int which);
   void stop_timers(const int which);
