@@ -663,15 +663,7 @@ void qtchess_communications::slot_show_board(void)
 
 void qtchess_communications::slot_update_board(void)
 {
-  if(chess && chess->get_turn() == MY_TURN)
-    {
-      if(m_client_connection)
-	m_client_connection->abort();
-
-      qDebug() << tr("Our turn! Abort!");
-      return;
-    }
-
+  auto abort = false;
   int ntries = 1;
   static const int s_shax_output_size = 128; // Hexadecimal.
 
@@ -698,7 +690,23 @@ void qtchess_communications::slot_update_board(void)
 	      buffer = buffer.mid(0, buffer.length() - s_shax_output_size);
 
 	      if(memcmp(d, digest(buffer)))
-		chess->update_board(buffer);
+		{
+		  if(chess->get_turn() == MY_TURN)
+		    {
+		      auto const list(buffer.simplified().split(' '));
+		      auto const x1 = qBound
+			(-1, list.value(0).toInt(), NSQUARES - 1);
+
+		      if(x1 != -1) // New game?
+			{
+			  abort = true;
+			  qDebug() << tr("Our turn! Abort!");
+			  break;
+			}
+		    }
+
+		  chess->update_board(buffer);
+		}
 	    }
 
 	  break;
@@ -707,6 +715,12 @@ void qtchess_communications::slot_update_board(void)
 	QApplication::restoreOverrideCursor();
 
       ntries += 1;
+    }
+
+  if(abort)
+    {
+      if(m_client_connection)
+	m_client_connection->abort();
     }
 
   if(m_client_connection &&
