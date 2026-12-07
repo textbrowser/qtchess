@@ -5,6 +5,7 @@
   has been processed.
 - Close the TCP socket in qtchess_communications::slot_update_board() if
   a data bundle arrives during our turn.
+- Corrected castling.
 - Disable File -> Quit GNUChess Game if a GNUChess process is not active.
 - Disable the Configuration -> Network page if a GNUChess process is
   initiated. This creates a consistent interface state.
