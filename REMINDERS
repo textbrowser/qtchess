@@ -14,4 +14,6 @@ Completed Items
 
 Remaining Items
 
+- Castling: prevent if the king passes through a threatened square.
+- Castling: verify a rook exists.
 - Enumerator classes.
