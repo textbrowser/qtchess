@@ -1,5 +1,7 @@
 Completed Items
 
+- Castling: prevent if the king passes through a threatened square.
+- Castling: verify a rook exists for castling to complete.
 - GNUChess undo move.
 - GNUChess, if available.
 - Is it our turn (qtchess_communications::slot_update_board()).
@@ -14,6 +16,4 @@ Completed Items
 
 Remaining Items
 
-- Castling: prevent if the king passes through a threatened square.
-- Castling: verify a rook exists.
 - Enumerator classes.

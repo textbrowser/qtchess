@@ -571,14 +571,16 @@ int qtchess_validate::is_valid_move(const int row_from,
 
 		    if(is_empty(chess->m_board[1][7]) &&
 		       is_empty(chess->m_board[2][7]) &&
-		       is_empty(chess->m_board[3][7]))
+		       is_empty(chess->m_board[3][7]) &&
+		       is_rook(BLACK, chess->m_board[0][7]) &&
+		       is_rook1(chess->m_board[0][7]))
 		      /*
 		      ** Now make sure these squares are
 		      ** not threatened.
 		      */
 
-		      if(!is_threatened(1, 7, WHITE) &&
-			 !is_threatened(2, 7, WHITE))
+		      if(!is_threatened(2, 7, WHITE) &&
+			 !is_threatened(3, 7, WHITE))
 			rc = VALID;
 		  }
 	      }
@@ -592,7 +594,9 @@ int qtchess_validate::is_valid_move(const int row_from,
 		    */
 
 		    if(is_empty(chess->m_board[5][7]) &&
-		       is_empty(chess->m_board[6][7]))
+		       is_empty(chess->m_board[6][7]) &&
+		       is_rook(BLACK, chess->m_board[7][7]) &&
+		       is_rook2(chess->m_board[7][7]))
 		      /*
 		      ** Now make sure these squares are
 		      ** not threatened.
