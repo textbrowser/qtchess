@@ -553,8 +553,13 @@ int qtchess_validate::is_valid_move(const int row_from,
 	*/
 
 	auto const king_has_moved = chess->has_king_moved();
+	auto const king_is_checked = is_king_checked
+	  (col_from, row_from, col_from, row_from);
 
-	if(!king_has_moved && (col_to == 2 || col_to == 6) && row_to == 7)
+	if(!king_has_moved &&
+	   !king_is_checked &&
+	   (col_to == 2 || col_to == 6) &&
+	   row_to == 7)
 	  {
 	    /*
 	    ** King moves two squares towards the rook.
@@ -636,8 +641,13 @@ int qtchess_validate::is_valid_move(const int row_from,
 	*/
 
 	auto const king_has_moved = chess->has_king_moved();
+	auto const king_is_checked = is_king_checked
+	  (col_from, row_from, col_from, row_from);
 
-	if(!king_has_moved && (col_to == 2 || col_to == 6) && row_to == 0)
+	if(!king_has_moved &&
+	   !king_is_checked &&
+	   (col_to == 2 || col_to == 6) &&
+	   row_to == 0)
 	  {
 	    /*
 	    ** King moves two squares towards the rook.

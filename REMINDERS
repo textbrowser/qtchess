@@ -1,5 +1,6 @@
 Completed Items
 
+- Castling: prevent if the king is currently checked.
 - Castling: prevent if the king passes through a threatened square.
 - Castling: verify a rook exists for castling to complete.
 - GNUChess undo move.
@@ -16,5 +17,4 @@ Completed Items
 
 Remaining Items
 
-- Castling: prevent if the king is currently checked.
 - Enumerator classes.
