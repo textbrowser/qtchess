@@ -763,7 +763,9 @@ int qtchess_validate::is_valid_move(const int row_from,
 
 	if(col_from == col_to &&
 	   is_empty(chess->m_board[col_to][5]) &&
-	   is_empty(chess->m_board[col_to][4]) && row_from == 6 && row_to == 4)
+	   is_empty(chess->m_board[col_to][4]) &&
+	   row_from == 6 &&
+	   row_to == 4)
 	  {
 	    rc = VALID_PAWN2;
 	    break;
@@ -791,7 +793,8 @@ int qtchess_validate::is_valid_move(const int row_from,
 
 	if(col_from != col_to &&
 	   chess->m_board[col_to][row_to] != EMPTY_SQUARE &&
-	   is_white(chess->m_board[col_to][row_to]) && row_from - 1 == row_to &&
+	   is_white(chess->m_board[col_to][row_to]) &&
+	   row_from - 1 == row_to &&
 	   abs(col_from - col_to) == 1)
 	  {
 	    rc = VALID;
