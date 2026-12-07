@@ -772,21 +772,6 @@ int qtchess_validate::is_valid_move(const int row_from,
 	  }
 
 	/*
-	** Making a diagonal move to an empty square is
-	** illegal, unless we're performing en passant.
-	*/
-
-	if(col_from != col_to &&
-	   chess->m_board[col_to][row_to] != EMPTY_SQUARE &&
-	   row_from - 1 == row_to &&
-	   !is_black(chess->m_board[col_to][row_to]) &&
-	   abs(col_from - col_to) == 1)
-	  {
-	    rc = VALID;
-	    break;
-	  }
-
-	/*
 	** We can only take a white piece via a diagonal move. This
 	** move may only be across one square.
 	*/
@@ -845,24 +830,11 @@ int qtchess_validate::is_valid_move(const int row_from,
 
 	if(col_from == col_to &&
 	   is_empty(chess->m_board[col_to][2]) &&
-	   is_empty(chess->m_board[col_to][3]) && row_from == 1 && row_to == 3)
+	   is_empty(chess->m_board[col_to][3]) &&
+	   row_from == 1 &&
+	   row_to == 3)
 	  {
 	    rc = VALID_PAWN2;
-	    break;
-	  }
-
-	/*
-	** Making a diagonal move to an empty square is
-	** illegal, unless we're performing en passant.
-	*/
-
-	if(col_from != col_to &&
-	   chess->m_board[col_to][row_to] != EMPTY_SQUARE &&
-	   row_from + 1 == row_to &&
-	   !is_white(chess->m_board[col_to][row_to]) &&
-	   abs(col_from - col_to) == 1)
-	  {
-	    rc = VALID;
 	    break;
 	  }
 
@@ -873,7 +845,8 @@ int qtchess_validate::is_valid_move(const int row_from,
 
 	if(col_from != col_to &&
 	   chess->m_board[col_to][row_to] != EMPTY_SQUARE &&
-	   is_black(chess->m_board[col_to][row_to]) && row_from + 1 == row_to &&
+	   is_black(chess->m_board[col_to][row_to]) &&
+	   row_from + 1 == row_to &&
 	   abs(col_from - col_to) == 1)
 	  {
 	    rc = VALID;
