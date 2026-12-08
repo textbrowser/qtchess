@@ -68,7 +68,8 @@ namespace qtchess_validate
 				    const int y,
 				    const int color);
   bool is_white(const int piece);
-  int is_valid_move(const int row_from,
+  int is_valid_move(const int board[NSQUARES][NSQUARES],
+		    const int row_from,
 		    const int col_from,
 		    const int row_to,
 		    const int col_to,

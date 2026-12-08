@@ -67,7 +67,7 @@ QString qtchess_validate::find_departure(const int board[NSQUARES][NSQUARES],
     if(Y1 >= 0 && Y1 < NSQUARES)
       if(board[i][Y1] == piece)
 	{
-	  if(is_valid_move(Y1, i, Y2, X2, piece) != INVALID)
+	  if(is_valid_move(chess->m_board, Y1, i, Y2, X2, piece) != INVALID)
 	    {
 	      if(Y1 == Y2 && ((X2 < X1 && i > X2) || (X2 > X1 && i < X2)))
 		continue;
@@ -87,7 +87,7 @@ QString qtchess_validate::find_departure(const int board[NSQUARES][NSQUARES],
     if(X1 >= 0 && X1 < NSQUARES)
       if(board[X1][i] == piece)
 	{
-	  if(is_valid_move(i, X1, Y2, X2, piece) != INVALID)
+	  if(is_valid_move(chess->m_board, i, X1, Y2, X2, piece) != INVALID)
 	    {
 	      if(X1 == X2 && ((Y2 < Y1 && i > Y2) || (Y2 > Y1 && i < Y2)))
 		continue;
@@ -192,7 +192,12 @@ bool qtchess_validate::is_king_checked
   for(int i = 0; i < NSQUARES; i++)
     for(int j = 0; j < NSQUARES; j++)
       if(is_color(chess->m_board[i][j], color) &&
-	 is_valid_move(j, i, y, x, chess->m_board[i][j]) != INVALID)
+	 is_valid_move(chess->m_board,
+		       j,
+		       i,
+		       y,
+		       x,
+		       chess->m_board[i][j]) != INVALID)
 	{
 	  std::copy
 	    (&m_board[0][0],
@@ -226,7 +231,7 @@ bool qtchess_validate::is_king_checked_implementation
   for(int i = 0; i < NSQUARES; i++)
     for(int j = 0; j < NSQUARES; j++)
       if(is_color(board[i][j], color) &&
-	 is_valid_move(j, i, y, x, board[i][j]) != INVALID)
+	 is_valid_move(chess->m_board, j, i, y, x, board[i][j]) != INVALID)
 	{
 	  if(i == x && is_pawn(board[i][j]))
 	    continue;
@@ -273,7 +278,7 @@ bool qtchess_validate::is_king_checked_implementation
       for(int j = 0; j < NSQUARES; j++)
 	if(current_move.m_y2 == i &&
 	   current_move.m_x2 == j &&
-	   is_valid_move(j, i, J, I, board[i][j]) != INVALID)
+	   is_valid_move(chess->m_board, j, i, J, I, board[i][j]) != INVALID)
 	  return true;
 
   return false;
@@ -366,7 +371,7 @@ bool qtchess_validate::is_threatened_implementation
     for(int j = 0; j < NSQUARES; j++)
       if(!is_empty(board[i][j]))
 	if(is_color(board[i][j], color))
-	  if(is_valid_move(j, i, y, x, board[i][j]) != INVALID)
+	  if(is_valid_move(chess->m_board, j, i, y, x, board[i][j]) != INVALID)
 	    return true;
 
   return false;
@@ -390,7 +395,8 @@ bool qtchess_validate::is_white(const int piece)
     }
 }
 
-int qtchess_validate::is_valid_move(const int row_from,
+int qtchess_validate::is_valid_move(const int board[NSQUARES][NSQUARES],
+				    const int row_from,
 				    const int col_from,
 				    const int row_to,
 				    const int col_to,
@@ -434,12 +440,12 @@ int qtchess_validate::is_valid_move(const int row_from,
 	  {
 	    if(is_black(piece))
 	      {
-		if(is_empty(chess->m_board[col_to][row_to]) ||
-		   is_white(chess->m_board[col_to][row_to]))
+		if(is_empty(board[col_to][row_to]) ||
+		   is_white(board[col_to][row_to]))
 		  rc = VALID;
 	      }
-	    else if(is_empty(chess->m_board[col_to][row_to]) ||
-		    is_black(chess->m_board[col_to][row_to]))
+	    else if(is_empty(board[col_to][row_to]) ||
+		    is_black(board[col_to][row_to]))
 	      rc = VALID;
 	  }
 	else if(abs(row_from - row_to) == 0 || abs(col_from - col_to) == 0)
@@ -454,17 +460,17 @@ int qtchess_validate::is_valid_move(const int row_from,
 			i++, j++)
 		      if(i >= 0 && i < NSQUARES &&
 			 j >= 0 && j < NSQUARES &&
-			 !is_empty(chess->m_board[j][i]))
+			 !is_empty(board[j][i]))
 			goto done_label;
 
 		    if(is_black(piece))
 		      {
-			if(is_empty(chess->m_board[col_to][row_to]) ||
-			   is_white(chess->m_board[col_to][row_to]))
+			if(is_empty(board[col_to][row_to]) ||
+			   is_white(board[col_to][row_to]))
 			  rc = VALID;
 		      }
-		    else if(is_empty(chess->m_board[col_to][row_to]) ||
-			    is_black(chess->m_board[col_to][row_to]))
+		    else if(is_empty(board[col_to][row_to]) ||
+			    is_black(board[col_to][row_to]))
 		      rc = VALID;
 		  }
 		else
@@ -473,17 +479,17 @@ int qtchess_validate::is_valid_move(const int row_from,
 			  j++)
 		      if(i >= 0 && i < NSQUARES &&
 			 j >= 0 && j < NSQUARES &&
-			 !is_empty(chess->m_board[j][i]))
+			 !is_empty(board[j][i]))
 			goto done_label;
 
 		    if(is_black(piece))
 		      {
-			if(is_empty(chess->m_board[col_to][row_to]) ||
-			   is_white(chess->m_board[col_to][row_to]))
+			if(is_empty(board[col_to][row_to]) ||
+			   is_white(board[col_to][row_to]))
 			  rc = VALID;
 		      }
-		    else if(is_empty(chess->m_board[col_to][row_to]) ||
-			    is_black(chess->m_board[col_to][row_to]))
+		    else if(is_empty(board[col_to][row_to]) ||
+			    is_black(board[col_to][row_to]))
 		      rc = VALID;
 		  }
 	      }
@@ -495,17 +501,17 @@ int qtchess_validate::is_valid_move(const int row_from,
 			i++, j--)
 		      if(i >= 0 && i < NSQUARES &&
 			 j >= 0 && j < NSQUARES &&
-			 !is_empty(chess->m_board[j][i]))
+			 !is_empty(board[j][i]))
 			goto done_label;
 
 		    if(is_black(piece))
 		      {
-			if(is_empty(chess->m_board[col_to][row_to]) ||
-			   is_white(chess->m_board[col_to][row_to]))
+			if(is_empty(board[col_to][row_to]) ||
+			   is_white(board[col_to][row_to]))
 			  rc = VALID;
 		      }
-		    else if(is_empty(chess->m_board[col_to][row_to]) ||
-			    is_black(chess->m_board[col_to][row_to]))
+		    else if(is_empty(board[col_to][row_to]) ||
+			    is_black(board[col_to][row_to]))
 		      rc = VALID;
 		  }
 		else
@@ -514,17 +520,17 @@ int qtchess_validate::is_valid_move(const int row_from,
 			i--, j--)
 		      if(i >= 0 && i < NSQUARES &&
 			 j >= 0 && j < NSQUARES &&
-			 !is_empty(chess->m_board[j][i]))
+			 !is_empty(board[j][i]))
 			goto done_label;
 
 		    if(is_black(piece))
 		      {
-			if(is_empty(chess->m_board[col_to][row_to]) ||
-			   is_white(chess->m_board[col_to][row_to]))
+			if(is_empty(board[col_to][row_to]) ||
+			   is_white(board[col_to][row_to]))
 			  rc = VALID;
 		      }
-		    else if(is_empty(chess->m_board[col_to][row_to]) ||
-			    is_black(chess->m_board[col_to][row_to]))
+		    else if(is_empty(board[col_to][row_to]) ||
+			    is_black(board[col_to][row_to]))
 		      rc = VALID;
 		  }
 	      }
@@ -535,18 +541,18 @@ int qtchess_validate::is_valid_move(const int row_from,
     case KING_BLACK:
       {
 	if(abs(row_from - row_to) == 0 && abs(col_from - col_to) == 1 &&
-	   (is_white(chess->m_board[col_to][row_to]) ||
-	    is_empty(chess->m_board[col_to][row_to])))
+	   (is_white(board[col_to][row_to]) ||
+	    is_empty(board[col_to][row_to])))
 	  rc = VALID;
 
 	if(abs(row_from - row_to) == 1 && abs(col_from - col_to) == 0 &&
-	   (is_white(chess->m_board[col_to][row_to]) ||
-	    is_empty(chess->m_board[col_to][row_to])))
+	   (is_white(board[col_to][row_to]) ||
+	    is_empty(board[col_to][row_to])))
 	  rc = VALID;
 
 	if(abs(row_from - row_to) == 1 && abs(col_from - col_to) == 1 &&
-	   (is_white(chess->m_board[col_to][row_to]) ||
-	    is_empty(chess->m_board[col_to][row_to])))
+	   (is_white(board[col_to][row_to]) ||
+	    is_empty(board[col_to][row_to])))
 	  rc = VALID;
 
 	/*
@@ -575,11 +581,11 @@ int qtchess_validate::is_valid_move(const int row_from,
 		    ** must not be threatened.
 		    */
 
-		    if(is_empty(chess->m_board[1][7]) &&
-		       is_empty(chess->m_board[2][7]) &&
-		       is_empty(chess->m_board[3][7]) &&
-		       is_rook(BLACK, chess->m_board[0][7]) &&
-		       is_rook1(chess->m_board[0][7]))
+		    if(is_empty(board[1][7]) &&
+		       is_empty(board[2][7]) &&
+		       is_empty(board[3][7]) &&
+		       is_rook(BLACK, board[0][7]) &&
+		       is_rook1(board[0][7]))
 		      /*
 		      ** Now make sure these squares are
 		      ** not threatened.
@@ -599,10 +605,10 @@ int qtchess_validate::is_valid_move(const int row_from,
 		    ** must not be threatened.
 		    */
 
-		    if(is_empty(chess->m_board[5][7]) &&
-		       is_empty(chess->m_board[6][7]) &&
-		       is_rook(BLACK, chess->m_board[7][7]) &&
-		       is_rook2(chess->m_board[7][7]))
+		    if(is_empty(board[5][7]) &&
+		       is_empty(board[6][7]) &&
+		       is_rook(BLACK, board[7][7]) &&
+		       is_rook2(board[7][7]))
 		      /*
 		      ** Now make sure these squares are
 		      ** not threatened.
@@ -623,18 +629,18 @@ int qtchess_validate::is_valid_move(const int row_from,
     case KING_WHITE:
       {
 	if(abs(row_from - row_to) == 0 && abs(col_from - col_to) == 1 &&
-	   (is_black(chess->m_board[col_to][row_to]) ||
-	    is_empty(chess->m_board[col_to][row_to])))
+	   (is_black(board[col_to][row_to]) ||
+	    is_empty(board[col_to][row_to])))
 	  rc = VALID;
 
 	if(abs(row_from - row_to) == 1 && abs(col_from - col_to) == 0 &&
-	   (is_black(chess->m_board[col_to][row_to]) ||
-	    is_empty(chess->m_board[col_to][row_to])))
+	   (is_black(board[col_to][row_to]) ||
+	    is_empty(board[col_to][row_to])))
 	  rc = VALID;
 
 	if(abs(row_from - row_to) == 1 && abs(col_from - col_to) == 1 &&
-	   (is_black(chess->m_board[col_to][row_to]) ||
-	    is_empty(chess->m_board[col_to][row_to])))
+	   (is_black(board[col_to][row_to]) ||
+	    is_empty(board[col_to][row_to])))
 	  rc = VALID;
 
 	/*
@@ -663,11 +669,11 @@ int qtchess_validate::is_valid_move(const int row_from,
 		    ** must not be threatened.
 		    */
 
-		    if(is_empty(chess->m_board[1][0]) &&
-		       is_empty(chess->m_board[2][0]) &&
-		       is_empty(chess->m_board[3][0]) &&
-		       is_rook(WHITE, chess->m_board[0][0]) &&
-		       is_rook1(chess->m_board[0][0]))
+		    if(is_empty(board[1][0]) &&
+		       is_empty(board[2][0]) &&
+		       is_empty(board[3][0]) &&
+		       is_rook(WHITE, board[0][0]) &&
+		       is_rook1(board[0][0]))
 		      /*
 		      ** Now make sure these squares are not threatened.
 		      */
@@ -686,10 +692,10 @@ int qtchess_validate::is_valid_move(const int row_from,
 		    ** must not be threatened.
 		    */
 
-		    if(is_empty(chess->m_board[5][0]) &&
-		       is_empty(chess->m_board[6][0]) &&
-		       is_rook(WHITE, chess->m_board[7][0]) &&
-		       is_rook2(chess->m_board[7][0]))
+		    if(is_empty(board[5][0]) &&
+		       is_empty(board[6][0]) &&
+		       is_rook(WHITE, board[7][0]) &&
+		       is_rook2(board[7][0]))
 		      /*
 		      ** Now make sure these squares are not threatened.
 		      */
@@ -709,13 +715,13 @@ int qtchess_validate::is_valid_move(const int row_from,
     case KNIGHT_BLACK:
       {
 	if(abs(row_from - row_to) == 1 && abs(col_from - col_to) == 2 &&
-	   (is_white(chess->m_board[col_to][row_to]) ||
-	    is_empty(chess->m_board[col_to][row_to])))
+	   (is_white(board[col_to][row_to]) ||
+	    is_empty(board[col_to][row_to])))
 	  rc = VALID;
 
 	if(abs(row_from - row_to) == 2 && abs(col_from - col_to) == 1 &&
-	   (is_white(chess->m_board[col_to][row_to]) ||
-	    is_empty(chess->m_board[col_to][row_to])))
+	   (is_white(board[col_to][row_to]) ||
+	    is_empty(board[col_to][row_to])))
 	  rc = VALID;
 
 	break;
@@ -723,13 +729,13 @@ int qtchess_validate::is_valid_move(const int row_from,
     case KNIGHT_WHITE:
       {
 	if(abs(row_from - row_to) == 1 && abs(col_from - col_to) == 2 &&
-	   (is_black(chess->m_board[col_to][row_to]) ||
-	    is_empty(chess->m_board[col_to][row_to])))
+	   (is_black(board[col_to][row_to]) ||
+	    is_empty(board[col_to][row_to])))
 	  rc = VALID;
 
 	if(abs(row_from - row_to) == 2 && abs(col_from - col_to) == 1 &&
-	   (is_black(chess->m_board[col_to][row_to]) ||
-	    is_empty(chess->m_board[col_to][row_to])))
+	   (is_black(board[col_to][row_to]) ||
+	    is_empty(board[col_to][row_to])))
 	  rc = VALID;
 
 	break;
@@ -749,7 +755,7 @@ int qtchess_validate::is_valid_move(const int row_from,
 	*/
 
 	if(col_from == col_to &&
-	   is_empty(chess->m_board[col_to][row_to]) &&
+	   is_empty(board[col_to][row_to]) &&
 	   row_from - 1 == row_to)
 	  {
 	    rc = VALID;
@@ -763,8 +769,8 @@ int qtchess_validate::is_valid_move(const int row_from,
 	*/
 
 	if(col_from == col_to &&
-	   is_empty(chess->m_board[col_to][5]) &&
-	   is_empty(chess->m_board[col_to][4]) &&
+	   is_empty(board[col_to][5]) &&
+	   is_empty(board[col_to][4]) &&
 	   row_from == 6 &&
 	   row_to == 4)
 	  {
@@ -778,8 +784,8 @@ int qtchess_validate::is_valid_move(const int row_from,
 	*/
 
 	if(col_from != col_to &&
-	   chess->m_board[col_to][row_to] != EMPTY_SQUARE &&
-	   is_white(chess->m_board[col_to][row_to]) &&
+	   board[col_to][row_to] != EMPTY_SQUARE &&
+	   is_white(board[col_to][row_to]) &&
 	   row_from - 1 == row_to &&
 	   abs(col_from - col_to) == 1)
 	  {
@@ -816,7 +822,7 @@ int qtchess_validate::is_valid_move(const int row_from,
 	*/
 
 	if(col_from == col_to &&
-	   is_empty(chess->m_board[col_to][row_to]) &&
+	   is_empty(board[col_to][row_to]) &&
 	   row_from + 1 == row_to)
 	  {
 	    rc = VALID;
@@ -830,8 +836,8 @@ int qtchess_validate::is_valid_move(const int row_from,
 	*/
 
 	if(col_from == col_to &&
-	   is_empty(chess->m_board[col_to][2]) &&
-	   is_empty(chess->m_board[col_to][3]) &&
+	   is_empty(board[col_to][2]) &&
+	   is_empty(board[col_to][3]) &&
 	   row_from == 1 &&
 	   row_to == 3)
 	  {
@@ -845,8 +851,8 @@ int qtchess_validate::is_valid_move(const int row_from,
 	*/
 
 	if(col_from != col_to &&
-	   chess->m_board[col_to][row_to] != EMPTY_SQUARE &&
-	   is_black(chess->m_board[col_to][row_to]) &&
+	   board[col_to][row_to] != EMPTY_SQUARE &&
+	   is_black(board[col_to][row_to]) &&
 	   row_from + 1 == row_to &&
 	   abs(col_from - col_to) == 1)
 	  {
@@ -870,9 +876,17 @@ int qtchess_validate::is_valid_move(const int row_from,
       }
     case QUEEN_BLACK:
       {
-	if(is_valid_move(row_from, col_from, row_to, col_to,
+	if(is_valid_move(board,
+			 row_from,
+			 col_from,
+			 row_to,
+			 col_to,
 			 ROOK_BLACK) != INVALID ||
-	   is_valid_move(row_from, col_from, row_to, col_to,
+	   is_valid_move(board,
+			 row_from,
+			 col_from,
+			 row_to,
+			 col_to,
 			 BISHOP_BLACK) != INVALID)
 	  rc = VALID;
 
@@ -880,9 +894,17 @@ int qtchess_validate::is_valid_move(const int row_from,
       }
     case QUEEN_WHITE:
       {
-	if(is_valid_move(row_from, col_from, row_to, col_to,
+	if(is_valid_move(board,
+			 row_from,
+			 col_from,
+			 row_to,
+			 col_to,
 			 ROOK_WHITE) != INVALID ||
-	   is_valid_move(row_from, col_from, row_to, col_to,
+	   is_valid_move(board,
+			 row_from,
+			 col_from,
+			 row_to,
+			 col_to,
 			 BISHOP_WHITE) != INVALID)
 	  rc = VALID;
 
@@ -905,41 +927,41 @@ int qtchess_validate::is_valid_move(const int row_from,
 	      {
 		if(is_black(piece))
 		  {
-		    if(is_white(chess->m_board[col_to][row_to]) ||
-		       is_empty(chess->m_board[col_to][row_to]))
+		    if(is_white(board[col_to][row_to]) ||
+		       is_empty(board[col_to][row_to]))
 		      rc = VALID;
 		  }
-		else if(is_black(chess->m_board[col_to][row_to]) ||
-			is_empty(chess->m_board[col_to][row_to]))
+		else if(is_black(board[col_to][row_to]) ||
+			is_empty(board[col_to][row_to]))
 		  rc = VALID;
 	      }
 	    else if(col_from - 1 == col_to)
 	      {
 		if(is_black(piece))
 		  {
-		    if(is_white(chess->m_board[col_to][row_to]) ||
-		       is_empty(chess->m_board[col_to][row_to]))
+		    if(is_white(board[col_to][row_to]) ||
+		       is_empty(board[col_to][row_to]))
 		      rc = VALID;
 		  }
-		else if(is_black(chess->m_board[col_to][row_to]) ||
-			is_empty(chess->m_board[col_to][row_to]))
+		else if(is_black(board[col_to][row_to]) ||
+			is_empty(board[col_to][row_to]))
 		  rc = VALID;
 	      }
 	    else if(col_from < col_to)
 	      {
 		for(int i = col_from + 1; i < col_to; i++)
 		  if(i >= 0 && i < NSQUARES &&
-		     !is_empty(chess->m_board[i][row_to]))
+		     !is_empty(board[i][row_to]))
 		    goto done_label;
 
-		if(is_empty(chess->m_board[col_to][row_to]))
+		if(is_empty(board[col_to][row_to]))
 		  rc = VALID;
 		else if(is_black(piece))
 		  {
-		    if(!is_white(chess->m_board[col_to][row_to]))
+		    if(!is_white(board[col_to][row_to]))
 		      break;
 		  }
-		else if(!is_black(chess->m_board[col_to][row_to]))
+		else if(!is_black(board[col_to][row_to]))
 		  break;
 
 		rc = VALID;
@@ -948,17 +970,17 @@ int qtchess_validate::is_valid_move(const int row_from,
 	      {
 		for(int i = col_from - 1; i > col_to; i--)
 		  if(i >= 0 && i < NSQUARES &&
-		     !is_empty(chess->m_board[i][row_to]))
+		     !is_empty(board[i][row_to]))
 		    goto done_label;
 
-		if(is_empty(chess->m_board[col_to][row_to]))
+		if(is_empty(board[col_to][row_to]))
 		  rc = VALID;
 		else if(is_black(piece))
 		  {
-		    if(!is_white(chess->m_board[col_to][row_to]))
+		    if(!is_white(board[col_to][row_to]))
 		      break;
 		  }
-		else if(!is_black(chess->m_board[col_to][row_to]))
+		else if(!is_black(board[col_to][row_to]))
 		  break;
 
 		rc = VALID;
@@ -975,41 +997,41 @@ int qtchess_validate::is_valid_move(const int row_from,
 	      {
 		if(is_black(piece))
 		  {
-		    if(is_white(chess->m_board[col_to][row_to]) ||
-		       is_empty(chess->m_board[col_to][row_to]))
+		    if(is_white(board[col_to][row_to]) ||
+		       is_empty(board[col_to][row_to]))
 		      rc = VALID;
 		  }
-		else if(is_black(chess->m_board[col_to][row_to]) ||
-			is_empty(chess->m_board[col_to][row_to]))
+		else if(is_black(board[col_to][row_to]) ||
+			is_empty(board[col_to][row_to]))
 		  rc = VALID;
 	      }
 	    else if(row_from - 1 == row_to)
 	      {
 		if(is_black(piece))
 		  {
-		    if(is_white(chess->m_board[col_to][row_to]) ||
-		       is_empty(chess->m_board[col_to][row_to]))
+		    if(is_white(board[col_to][row_to]) ||
+		       is_empty(board[col_to][row_to]))
 		      rc = VALID;
 		  }
-		else if(is_black(chess->m_board[col_to][row_to]) ||
-			is_empty(chess->m_board[col_to][row_to]))
+		else if(is_black(board[col_to][row_to]) ||
+			is_empty(board[col_to][row_to]))
 		  rc = VALID;
 	      }
 	    else if(row_from < row_to)
 	      {
 		for(int i = row_from + 1; i < row_to; i++)
 		  if(i >= 0 && i < NSQUARES &&
-		     !is_empty(chess->m_board[col_to][i]))
+		     !is_empty(board[col_to][i]))
 		    goto done_label;
 
-		if(is_empty(chess->m_board[col_to][row_to]))
+		if(is_empty(board[col_to][row_to]))
 		  rc = VALID;
 		else if(is_black(piece))
 		  {
-		    if(!is_white(chess->m_board[col_to][row_to]))
+		    if(!is_white(board[col_to][row_to]))
 		      break;
 		  }
-		else if(!is_black(chess->m_board[col_to][row_to]))
+		else if(!is_black(board[col_to][row_to]))
 		  break;
 
 		rc = VALID;
@@ -1018,17 +1040,17 @@ int qtchess_validate::is_valid_move(const int row_from,
 	      {
 		for(int i = row_from - 1; i > row_to; i--)
 		  if(i >= 0 && i < NSQUARES &&
-		     !is_empty(chess->m_board[col_to][i]))
+		     !is_empty(board[col_to][i]))
 		    goto done_label;
 
-		if(is_empty(chess->m_board[col_to][row_to]))
+		if(is_empty(board[col_to][row_to]))
 		  rc = VALID;
 		else if(is_black(piece))
 		  {
-		    if(!is_white(chess->m_board[col_to][row_to]))
+		    if(!is_white(board[col_to][row_to]))
 		      break;
 		  }
-		else if(!is_black(chess->m_board[col_to][row_to]))
+		else if(!is_black(board[col_to][row_to]))
 		  break;
 
 		rc = VALID;

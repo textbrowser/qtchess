@@ -282,8 +282,12 @@ void qtchess_gui_board::slot_piece_double_clicked(qtchess_piece *piece)
 	** Highlight the selected piece's valid moves.
 	*/
 
-	if(qtchess_validate::
-	   is_valid_move(y, x, j, i, chess->m_board[x][y]) != INVALID)
+	if(qtchess_validate::is_valid_move(chess->m_board,
+					   y,
+					   x,
+					   j,
+					   i,
+					   chess->m_board[x][y]) != INVALID)
 	  {
 	    if(qtchess_validate::is_king(chess->m_board[x][y]))
 	      {
@@ -405,7 +409,8 @@ void qtchess_gui_board::slot_piece_pressed(qtchess_piece *piece)
   int rc = 0;
 
   if((rc = qtchess_validate::
-      is_valid_move(m_point_selected.m_y,
+      is_valid_move(chess->m_board,
+		    m_point_selected.m_y,
 		    m_point_selected.m_x,
 		    y, x,
 		    chess->m_board[m_point_selected.m_x]
