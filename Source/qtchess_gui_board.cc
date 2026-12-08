@@ -593,7 +593,8 @@ void qtchess_gui_board::slot_piece_pressed(qtchess_piece *piece)
 	 sizeof(current_move.m_departure),
 	 "%s",
 	 qtchess_validate::
-	 find_departure(m_point_selected.m_x,
+	 find_departure(chess->m_board,
+			m_point_selected.m_x,
 			m_point_selected.m_y,
 			x,
 			y,

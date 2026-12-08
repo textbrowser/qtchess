@@ -39,7 +39,8 @@ extern "C"
 
 extern QPointer<qtchess> chess;
 
-QString qtchess_validate::find_departure(const int X1,
+QString qtchess_validate::find_departure(const int board[NSQUARES][NSQUARES],
+					 const int X1,
 					 const int Y1,
 					 const int X2,
 					 const int Y2,
@@ -64,7 +65,7 @@ QString qtchess_validate::find_departure(const int X1,
 
   for(int i = 0; i < NSQUARES; i++)
     if(Y1 >= 0 && Y1 < NSQUARES)
-      if(chess->m_board[i][Y1] == piece)
+      if(board[i][Y1] == piece)
 	{
 	  if(is_valid_move(Y1, i, Y2, X2, piece) != INVALID)
 	    {
@@ -84,7 +85,7 @@ QString qtchess_validate::find_departure(const int X1,
 
   for(int i = 0; i < NSQUARES; i++)
     if(X1 >= 0 && X1 < NSQUARES)
-      if(chess->m_board[X1][i] == piece)
+      if(board[X1][i] == piece)
 	{
 	  if(is_valid_move(i, X1, Y2, X2, piece) != INVALID)
 	    {

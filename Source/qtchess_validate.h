@@ -35,7 +35,12 @@
 namespace qtchess_validate
 {
   QString find_departure
-    (const int X1, const int Y1, const int X2 , const int Y2, const int piece);
+    (const int board[NSQUARES][NSQUARES],
+     const int X1,
+     const int Y1,
+     const int X2 ,
+     const int Y2,
+     const int piece);
   bool is_bishop(const int piece);
   bool is_black(const int piece);
   bool is_color(const int piece, const int color);
