@@ -9,6 +9,7 @@ Completed Items
 - NAT IP addresses. Not required.
 - Prevent a king from moving onto a dangerous square.
 - QT_STYLE_OVERRIDE.
+- Review rooks.
 - SHA3-512 HMAC (https://en.wikipedia.org/wiki/HMAC).
 - The method qtchess_communications::slot_update_board() should abort the
   connection if an overflow of data occurs.
@@ -18,4 +19,3 @@ Completed Items
 Remaining Items
 
 - Enumerator classes.
-- Review rook movements.
