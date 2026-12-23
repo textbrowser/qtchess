@@ -1,0 +1,5 @@
+A Qt DOS terminal is required.
+
+qmake -Wall
+make -j 5
+make install
