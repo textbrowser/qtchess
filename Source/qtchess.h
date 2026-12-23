@@ -33,7 +33,7 @@
 #include "qtchess_definitions.h"
 #include "qtchess_validate.h"
 
-#define QTCHESS_VERSION "2026.12.20"
+#define QTCHESS_VERSION "2026.12.25"
 
 class qtchess: public QObject
 {
