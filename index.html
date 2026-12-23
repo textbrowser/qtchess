@@ -52,6 +52,41 @@
 	QtChess is available on a variety of operating systems,
 	including Android, FreeBSD, Linux, MacOS, and Windows.
 	<h4>Release Notes</h4>
+	December 25, 2026
+	<ul>
+	  <li>Close the TCP socket in
+	    qtchess_communications::slot_update_board() if
+	    QTcpSocket::bytesAvailable() exceeds s_buffer_size after a data
+	    bundle has been processed.</li>
+	  <li>Close the TCP socket in
+	    qtchess_communications::slot_update_board() if a data bundle
+	    arrives during our turn.</li>
+	  <li>Corrected castling.</li>
+	  <li>Disable File -> Quit GNUChess Game if a GNUChess process is
+	    not active.</li>
+	  <li>Disable the Configuration -> Network page if a GNUChess process
+	    is initiated. This creates a consistent interface state.</li>
+	  <li>Do not write on the TCP socket if QTcpSocket::bytesToWrite()
+	    exceeds s_buffer_size.</li>
+	  <li>Include the lengths of the original arrays in
+	    qtchess_communications::memcmp().</li>
+	  <li>Inspect chess object in
+	    qtchess_communications::slot_read_gnuchess_output().</li>
+	  <li>Inspect coordinates in qtchess_validate::is_valid_move()
+	    immediately.</li>
+	  <li>Qt 6.12.1 LTS MacOS.</li>
+	  <li>Validate GNUChess path. The path must represent an
+	    executable.</li>
+	  <li>Verify correct indices in
+	    qtchess_validate::is_king_checked().</li>
+	  <li>Verify that a row's size is properly bounded in
+	    qtchess::update_board().</li>
+	  <li>Wait for a GNUChess process to finish.</li>
+	  <li>Yet another LTS release: Kubuntu 26.04 AMD64,
+	    MacOS 15 Universal,
+	    PiOS 13 ARM64,
+	    Windows 11 AMD64.</li>
+	</ul>
 	November 21, 2026
 	<ul>
 	  <li>Android: issue QJniObject::callMethod() if the object is
