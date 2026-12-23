@@ -1,4 +1,4 @@
-2026.12.20
+2026.12.25
 
 - Close the TCP socket in qtchess_communications::slot_update_board() if
   QTcpSocket::bytesAvailable() exceeds s_buffer_size after a data bundle
@@ -15,6 +15,7 @@
   qtchess_communications::memcmp().
 - Inspect chess object in qtchess_communications::slot_read_gnuchess_output().
 - Inspect coordinates in qtchess_validate::is_valid_move() immediately.
+- Qt 6.12.1 LTS MacOS.
 - Validate GNUChess path. The path must represent an executable.
 - Verify correct indices in qtchess_validate::is_king_checked().
 - Verify that a row's size is properly bounded in qtchess::update_board().
